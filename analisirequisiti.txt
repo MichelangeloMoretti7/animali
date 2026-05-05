@@ -1,0 +1,65 @@
+ANALISI DEI REQUISITI
+
+Obiettivo del sistema
+Realizzare un’applicazione web per la gestione di un elenco di veicoli, simile a una concessionaria, che consenta l’inserimento, la visualizzazione, l’eliminazione e la consultazione dei dati tramite API.
+
+Attori
+
+Amministratore: gestisce i veicoli tramite interfaccia web
+Utente esterno (opzionale): consulta i veicoli disponibili tramite API
+
+Requisiti funzionali
+
+Gestione veicoli
+Il sistema deve permettere l’inserimento di un veicolo con i seguenti dati: modello, marca e anno.
+Ogni veicolo deve avere un identificativo univoco generato automaticamente e uno stato impostato di default a “disponibile”.
+Visualizzazione dati
+Il sistema deve mostrare la lista completa dei veicoli presenti nel database.
+Per ogni veicolo devono essere visualizzati: ID, modello, marca, anno e stato.
+Eliminazione veicoli
+L’amministratore deve poter eliminare un veicolo tramite l’interfaccia web.
+API
+Il sistema deve fornire un endpoint accessibile tramite parametro “action=lista” che restituisce in formato JSON l’elenco dei veicoli con stato “disponibile”.
+Gestione errori
+In caso di errore, il sistema deve restituire una risposta in formato JSON per le API e codici HTTP appropriati (ad esempio 404 o 500).
+
+Requisiti dei dati
+Il sistema utilizza un database MySQL con una tabella chiamata “veicoli”.
+La tabella deve contenere i seguenti campi:
+
+id: intero, chiave primaria, auto incrementante
+modello: stringa
+marca: stringa
+anno: intero
+stato: stringa con valore predefinito “disponibile”
+
+Requisiti non funzionali
+
+Prestazioni
+Il sistema deve garantire tempi di risposta rapidi per operazioni di inserimento, lettura ed eliminazione.
+
+Sicurezza
+Devono essere utilizzate query parametrizzate (prepared statements) per prevenire SQL injection.
+I dati mostrati nella pagina devono essere sanitizzati.
+
+Usabilità
+L’interfaccia deve essere semplice, chiara e facilmente utilizzabile.
+Il form di inserimento deve essere intuitivo e la tabella deve essere leggibile.
+
+Manutenibilità
+Il codice deve essere organizzato in modo modulare, separando la connessione al database, la logica API e l’interfaccia utente.
+
+Portabilità
+Il sistema deve essere eseguibile in ambiente locale (ad esempio XAMPP o MAMP).
+
+Requisiti tecnologici
+
+Linguaggio: PHP
+Database: MySQL
+Frontend: HTML e Bootstrap
+Comunicazione: HTTP con formato JSON
+
+Flusso principale
+L’amministratore accede alla pagina web, inserisce un nuovo veicolo tramite il form, il sistema salva i dati nel database e aggiorna la tabella visualizzata.
+L’amministratore può eliminare un veicolo.
+L’API consente la consultazione dei veicoli disponibili.
